@@ -1,0 +1,830 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Keluarga Saputra & Saputry</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,700;1,300;1,400;1,700&family=Inter:wght@300;400;500&family=DM+Mono&display=swap" rel="stylesheet" />
+  <style>
+    /* ===== RESET & VARIABEL ===== */
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    :root {
+      --gold:    #c9a84c;
+      --gold-lt: #e2c97e;
+      --white:   #f5f0e8;
+      --dim:     rgba(245, 240, 232, 0.55);
+      --serif:   'Cormorant Garamond', serif;
+      --sans:    'Inter', sans-serif;
+      --mono:    'DM Mono', monospace;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-snap-type: y mandatory;
+    }
+
+    body {
+      background: #000;
+      color: var(--white);
+      font-family: var(--sans);
+      overflow-x: hidden;
+    }
+
+    /* ===== NAVIGASI ===== */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 200;
+      padding: 1.5rem 3rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: linear-gradient(to bottom, rgba(2, 1, 1, 0.7), transparent);
+    }
+
+    .nav-logo {
+      font-family: var(--serif);
+      font-size: 1.5rem;
+      color: var(--gold);
+      letter-spacing: 0.1em;
+      text-decoration: none;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 2rem;
+      list-style: none;
+    }
+
+    .nav-links a {
+      font-size: 0.88rem;
+      color: rgba(245, 240, 232, 0.85);
+      text-decoration: none;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover { color: var(--gold); }
+
+    /* ===== PANEL / HERO ===== */
+    .panel {
+      height: 100vh;
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      scroll-snap-align: start;
+      overflow: hidden;
+    }
+
+    .panel-bg {
+      position: absolute;
+      inset: 0;
+      background-color: #000;
+      background-image: url('WhatsApp Image 2026-06-13 at 05.54.25 (2).jpeg');
+      background-size: cover;
+      background-position: center center;
+      background-repeat: no-repeat;
+      transform: none;
+      transition: none;
+    }
+
+    .panel:hover .panel-bg { transform: none; }
+
+    .panel-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        to bottom,
+        rgba(0,0,0,0.30) 0%,
+        rgba(0,0,0,0.55) 50%,
+        rgba(0,0,0,0.75) 100%
+      );
+    }
+
+    .panel-content {
+      position: relative;
+      z-index: 1;
+      text-align: center;
+      padding: 2rem;
+      max-width: 900px;
+    }
+
+    .hero-line {
+      width: 1px;
+      height: 80px;
+      background: linear-gradient(to bottom, transparent, var(--gold));
+      margin: 0 auto 2rem;
+    }
+
+    .hero-eyebrow {
+      font-family: var(--mono);
+      font-size: 0.9rem;
+      color: var(--gold);
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      margin-bottom: 1.5rem;
+    }
+
+    h1.hero-title {
+      font-family: var(--serif);
+      font-size: clamp(4rem, 12vw, 9rem);
+      font-weight: 300;
+      line-height: 0.95;
+      color: var(--white);
+      letter-spacing: -0.02em;
+      margin-bottom: 0.5rem;
+    }
+
+    h1.hero-title em {
+      font-style: italic;
+      color: var(--gold);
+      font-weight: 300;
+    }
+
+    .hero-sub {
+      font-family: var(--serif);
+      font-size: clamp(1.2rem, 2vw, 1.7rem);
+      font-style: italic;
+      color: var(--dim);
+      margin: 1.5rem 0 2.5rem;
+      letter-spacing: 0.08em;
+    }
+
+    .hero-scroll {
+      position: absolute;
+      bottom: 2.5rem;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.5rem;
+      font-family: var(--mono);
+      font-size: 0.82rem;
+      color: var(--dim);
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      animation: bounce 2s ease infinite;
+    }
+
+    .hero-scroll::after {
+      content: '';
+      width: 1px;
+      height: 40px;
+      background: linear-gradient(to bottom, var(--gold), transparent);
+    }
+
+    @keyframes bounce {
+      0%, 100% { transform: translateX(-50%) translateY(0); }
+      50%       { transform: translateX(-50%) translateY(6px); }
+    }
+
+    /* ===== UTILITAS: JUDUL SECTION ===== */
+    .section-header {
+      text-align: center;
+      margin-bottom: 4rem;
+    }
+
+    .chapter-label {
+      font-family: var(--mono);
+      font-size: 0.85rem;
+      color: var(--gold);
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      margin-bottom: 1rem;
+    }
+
+    .chapter-title {
+      font-family: var(--serif);
+      font-size: clamp(1.8rem, 4vw, 3.5rem);
+      font-weight: 300;
+      color: var(--white);
+      line-height: 1.1;
+      margin-bottom: 0.5rem;
+    }
+
+    .chapter-title em {
+      font-style: italic;
+      color: var(--gold);
+    }
+
+    .gold-line {
+      width: 60px;
+      height: 1px;
+      background: linear-gradient(to right, transparent, var(--gold), transparent);
+      margin: 1.5rem auto;
+    }
+
+    /* ===== SECTION: ANGGOTA ===== */
+    #anggota {
+      height: auto;
+      min-height: 100vh;
+      scroll-snap-align: start;
+      background: #080808;
+      display: flex;
+      align-items: center;
+      padding: 8rem 3rem;
+    }
+
+    .anggota-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+      width: 100%;
+    }
+
+    .anggota-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 1px;
+      background: #1a1a1a;
+      border: 1px solid #1a1a1a;
+    }
+
+    .anggota-card {
+      background: #080808;
+      padding: 2.5rem 1.5rem;
+      position: relative;
+      transition: background 0.3s;
+    }
+
+    .anggota-card:hover { background: #0f0f0f; }
+
+    .anggota-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 2px;
+      background: linear-gradient(to right, transparent, var(--gold), transparent);
+      opacity: 0;
+      transition: opacity 0.3s;
+    }
+
+    .anggota-card:hover::before { opacity: 1; }
+
+    .anggota-num {
+      font-family: var(--serif);
+      font-size: 3rem;
+      font-weight: 300;
+      color: rgba(201, 168, 76, 0.15);
+      line-height: 1;
+      margin-bottom: 1rem;
+    }
+
+    .anggota-foto-circle {
+      width: 70px;
+      height: 70px;
+      border-radius: 50%;
+      background: #1a1a1a;
+      border: 1px solid #2a2a2a;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.8rem;
+      margin-bottom: 1rem;
+      overflow: hidden;
+    }
+
+    .anggota-foto-circle img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .anggota-role {
+      font-family: var(--mono);
+      font-size: 0.75rem;
+      color: var(--gold);
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      margin-bottom: 0.3rem;
+    }
+
+    .anggota-name {
+      font-family: var(--serif);
+      font-size: 1.5rem;
+      font-weight: 400;
+      color: var(--white);
+      margin-bottom: 0.6rem;
+      line-height: 1.2;
+    }
+
+    .anggota-desc {
+      font-size: 0.95rem;
+      color: rgba(245, 240, 232, 0.65);
+      line-height: 1.8;
+      margin-bottom: 0.8rem;
+    }
+
+    .anggota-meta {
+      font-family: var(--mono);
+      font-size: 0.85rem;
+      color: rgba(201, 168, 76, 0.7);
+      display: flex;
+      flex-direction: column;
+      gap: 0.25rem;
+    }
+
+    /* ===== SECTION: MOMEN ===== */
+    #momen {
+      height: auto;
+      min-height: 100vh;
+      scroll-snap-align: start;
+      background: #050505;
+      padding: 8rem 3rem;
+      display: flex;
+      align-items: center;
+    }
+
+    .momen-inner {
+      max-width: 800px;
+      margin: 0 auto;
+      width: 100%;
+    }
+
+    .momen-timeline {
+      position: relative;
+      padding-left: 2rem;
+    }
+
+    .momen-timeline::before {
+      content: '';
+      position: absolute;
+      left: 0; top: 0; bottom: 0;
+      width: 1px;
+      background: linear-gradient(
+        to bottom,
+        transparent,
+        var(--gold) 10%,
+        var(--gold) 90%,
+        transparent
+      );
+      opacity: 0.3;
+    }
+
+    .momen-entry {
+      position: relative;
+      padding: 0 0 3.5rem 2.5rem;
+      opacity: 0;
+      transform: translateX(-20px);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+
+    .momen-entry.visible {
+      opacity: 1;
+      transform: translateX(0);
+    }
+
+    .momen-dot {
+      position: absolute;
+      left: -0.45rem;
+      top: 0.4rem;
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--gold);
+      box-shadow: 0 0 12px var(--gold);
+    }
+
+    .momen-year-tag {
+      font-family: var(--mono);
+      font-size: 0.85rem;
+      color: var(--gold);
+      letter-spacing: 0.2em;
+      margin-bottom: 0.5rem;
+    }
+
+    .momen-entry-title {
+      font-family: var(--serif);
+      font-size: clamp(1.8rem, 3vw, 2.6rem);
+      font-weight: 400;
+      color: var(--white);
+      margin-bottom: 0.8rem;
+      line-height: 1.2;
+    }
+
+    .momen-entry-desc {
+      font-size: 1rem;
+      color: rgba(245, 240, 232, 0.75);
+      line-height: 1.9;
+      max-width: 520px;
+    }
+
+    /* ===== SECTION: GALERI ===== */
+    #galeri {
+      height: auto;
+      scroll-snap-align: start;
+      background: #030303;
+      padding: 8rem 3rem;
+    }
+
+    .galeri-inner { max-width: 1100px; margin: 0 auto; }
+
+    .galeri-masonry {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0;
+    }
+
+    .g-item {
+      position: relative;
+      overflow: hidden;
+      cursor: pointer;
+      background: transparent;
+    }
+
+    .g-item::after {
+      content: attr(data-label);
+      position: absolute;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.35);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--serif);
+      font-size: 1rem;
+      font-style: italic;
+      color: var(--white);
+      opacity: 0;
+      transition: opacity 0.3s;
+      letter-spacing: 0.05em;
+    }
+
+    .g-item:hover::after { opacity: 1; }
+
+    /* Gambar tampil lebih kecil di dalam kotak */
+    .g-item-inner {
+      width: 100%;
+      height: 100%;
+      display: block;
+      position: relative;
+      overflow: hidden;
+      transition: transform 0.5s ease;
+      min-height: 140px;
+      padding: 0;
+      background: transparent;
+    }
+
+    .g-item-inner img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+      display: block;
+      border: 2px solid rgba(12, 132, 58, 0.18);
+      border-radius: 1rem;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.25);
+    }
+
+    .g-item:hover .g-item-inner { transform: none; }
+
+    /* Layout gallery items evenly */
+    .g-item:nth-child(1),
+    .g-item:nth-child(2),
+    .g-item:nth-child(3),
+    .g-item:nth-child(4),
+    .g-item:nth-child(5),
+    .g-item:nth-child(6) {
+      grid-column: span 1;
+      grid-row: auto;
+    }
+
+    /* ===== SECTION: PENUTUP ===== */
+    #closing {
+      height: 100vh;
+      scroll-snap-align: start;
+      background: #000;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      position: relative;
+    }
+
+    #closing::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse at center, rgba(201,168,76,0.05) 0%, transparent 70%);
+    }
+
+    .closing-content { position: relative; z-index: 1; }
+
+    .closing-title {
+      font-family: var(--serif);
+      font-size: clamp(2.2rem, 5vw, 4.5rem);
+      font-weight: 300;
+      font-style: italic;
+      color: var(--white);
+      margin-bottom: 1.5rem;
+      line-height: 1.2;
+    }
+
+    .closing-title em { color: var(--gold); }
+
+    .closing-quote {
+      font-family: var(--serif);
+      font-size: 1.15rem;
+      font-style: italic;
+      color: var(--dim);
+      max-width: 420px;
+      margin: 0 auto 2.5rem;
+      line-height: 1.9;
+    }
+
+    .closing-sig {
+      font-family: var(--serif);
+      font-size: 2.5rem;
+      color: var(--gold);
+      font-style: italic;
+    }
+
+    /* ===== RESPONSIF ===== */
+    @media (max-width: 900px) {
+      .anggota-grid { grid-template-columns: repeat(3, 1fr); }
+    }
+
+    @media (max-width: 640px) {
+      nav { padding: 1rem 1.5rem; }
+      .nav-links { display: none; }
+
+      #anggota,
+      #momen,
+      #galeri { padding: 6rem 1.5rem; }
+
+      .anggota-grid { grid-template-columns: repeat(2, 1fr); }
+      .galeri-masonry { grid-template-columns: repeat(2, 1fr); }
+
+      .g-item:nth-child(1),
+      .g-item:nth-child(4),
+      .g-item:nth-child(6) { grid-column: span 2; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ===== NAVIGASI ===== -->
+  <nav>
+    <a href="#hero" class="nav-logo">✦ Saputra & Saputry</a>
+    <ul class="nav-links">
+      <li><a href="#anggota">Anggota</a></li>
+      <li><a href="#momen">Momen</a></li>
+      <li><a href="#galeri">Galeri</a></li>
+    </ul>
+  </nav>
+
+  <!-- ===== HERO ===== -->
+  <div class="panel" id="hero">
+    <div class="panel-bg"></div>
+    <div class="panel-overlay"></div>
+    <div class="panel-content">
+      <div class="hero-line"></div>
+      <p class="hero-eyebrow">Sebuah Kisah Keluarga</p>
+      <h1 class="hero-title">
+        Keluarga<br>
+        <em>Saputra & <span style="font-size: 0.72em; vertical-align: middle;">Saputry</span></em>
+      </h1>
+      <p class="hero-sub">Bersama dalam setiap babak kehidupan</p>
+    </div>
+    <div class="hero-scroll">Scroll</div>
+  </div>
+
+  <!-- ===== ANGGOTA KELUARGA ===== -->
+  <div id="anggota">
+    <div class="anggota-inner">
+      <div class="section-header">
+        <p class="chapter-label">Chapter I</p>
+        <h2 class="chapter-title">Mereka yang <em>Kami Cintai</em></h2>
+        <div class="gold-line"></div>
+      </div>
+
+      <div class="anggota-grid">
+
+        <!-- Ayah -->
+        <div class="anggota-card">
+          <div class="anggota-num">01</div>
+          <div class="anggota-foto-circle">
+            <img src="image.jpeg" alt="Foto Ayah" />
+          </div>
+          <div class="anggota-role">Kepala Keluarga</div>
+          <div class="anggota-name">Siprianus Sintus</div>
+          <div class="anggota-desc">Pilar keluarga yang selalu hadir dengan kasih sayang dan kebijaksanaan.</div>
+          <div class="anggota-meta">
+            <span>📅 Tgl Lahir Ayah</span>
+            <span>💼 Profesi Ayah / Dusun</span>
+          </div>
+        </div>
+
+        <!-- Ibu -->
+        <div class="anggota-card">
+          <div class="anggota-num">02</div>
+          <div class="anggota-foto-circle">
+            <img src="WhatsApp Image 2026-06-13 at 05.54.26 (2).jpeg" alt="Foto Ibu" />
+          </div>
+          <div class="anggota-role">Ibu Rumah Tangga</div>
+          <div class="anggota-name">Imelda Yasinta Serisurti</div>
+          <div class="anggota-desc">Cahaya hangat keluarga yang selalu memberikan cinta tanpa batas.</div>
+          <div class="anggota-meta">
+            <span>📅 Tgl Lahir Ibu</span>
+            <span>💼 Guru</span>
+          </div>
+        </div>
+
+        <!-- Anak Pertama -->
+        <div class="anggota-card">
+          <div class="anggota-num">03</div>
+          <div class="anggota-foto-circle">
+            <img src="WhatsApp Image 2026-06-13 at 05.54.26.jpeg" alt="Anak 1" />
+          </div>
+          <div class="anggota-role">Anak Pertama</div>
+          <div class="anggota-name">Ogresiana Nining Saputry</div>
+          <div class="anggota-desc">Deskripsi singkat tentang anak pertama.</div>
+          <div class="anggota-meta">
+            <span>📅 Tgl Lahir</span>
+            <span>💼 Pelajar</span>
+          </div>
+        </div>
+
+        <!-- Anak Kedua -->
+        <div class="anggota-card">
+          <div class="anggota-num">04</div>
+          <div class="anggota-foto-circle">
+            <img src="WhatsApp Image 2026-06-13 at 06.04.14.jpeg" alt="Anak 2" />
+          </div>
+          <div class="anggota-role">Anak Kedua</div>
+          <div class="anggota-name">Febriano Saputra</div>
+          <div class="anggota-desc">Deskripsi singkat tentang anak kedua.</div>
+          <div class="anggota-meta">
+            <span>📅 Tgl Lahir</span>
+            <span>💼 Pelajar</span>
+          </div>
+        </div>
+
+        <!-- Anak Ketiga -->
+        <div class="anggota-card">
+          <div class="anggota-num">05</div>
+          <div class="anggota-foto-circle">
+            <img src="WhatsApp Image 2026-06-13 at 06.21.01.jpeg" alt="Anak 3" />
+          </div>
+          <div class="anggota-role">Anak Ketiga</div>
+          <div class="anggota-name">Januario Yogrin Saputra</div>
+          <div class="anggota-desc">Deskripsi singkat tentang anak ketiga.</div>
+          <div class="anggota-meta">
+            <span>📅 Tgl Lahir</span>
+            <span>💼 Pelajar</span>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== MOMEN / TIMELINE ===== -->
+  <div id="momen">
+    <div class="momen-inner">
+      <div class="section-header">
+        <p class="chapter-label">Chapter II</p>
+        <h2 class="chapter-title">Jejak <em>Perjalanan</em></h2>
+        <div class="gold-line"></div>
+      </div>
+
+      <div class="momen-timeline">
+
+        <div class="momen-entry">
+          <div class="momen-dot"></div>
+          <div class="momen-year-tag">Tahun · Pernikahan</div>
+          <div class="momen-entry-title">Awal Sebuah Keluarga</div>
+          <p class="momen-entry-desc">Dua jiwa bersatu dalam ikatan suci, memulai perjalanan panjang yang penuh kasih. Sebuah hari yang mengubah segalanya selamanya.</p>
+        </div>
+
+        <div class="momen-entry">
+          <div class="momen-dot"></div>
+          <div class="momen-year-tag">Tahun · Kelahiran</div>
+          <div class="momen-entry-title">Anak Pertama Hadir</div>
+          <p class="momen-entry-desc">Tangisan pertama yang membawa kebahagiaan tak terhingga. Si sulung hadir melengkapi keluarga kecil yang sudah penuh cinta.</p>
+        </div>
+
+        <div class="momen-entry">
+          <div class="momen-dot"></div>
+          <div class="momen-year-tag">Tahun · Kelahiran</div>
+          <div class="momen-entry-title">Anak Kedua Menyapa</div>
+          <p class="momen-entry-desc">Keluarga bertambah hangat dengan hadirnya anak kedua. Rumah semakin penuh dengan tawa dan keceriaan.</p>
+        </div>
+
+        <div class="momen-entry">
+          <div class="momen-dot"></div>
+          <div class="momen-year-tag">Tahun · Kelahiran</div>
+          <div class="momen-entry-title">Si Bungsu Menyapa Dunia</div>
+          <p class="momen-entry-desc">Keluarga kini lengkap dengan tiga buah hati. Rumah makin ramai dan penuh kasih sayang dari semua anggota keluarga.</p>
+        </div>
+
+        <div class="momen-entry">
+          <div class="momen-dot"></div>
+          <div class="momen-year-tag">Tahun · Pencapaian</div>
+          <div class="momen-entry-title">Momen Kebanggaan Keluarga</div>
+          <p class="momen-entry-desc">Dengan kerja keras dan doa orang tua, pencapaian membanggakan yang menjadi awal babak baru dalam perjalanan keluarga.</p>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== GALERI ===== -->
+  <div id="galeri">
+    <div class="galeri-inner">
+      <div class="section-header">
+        <p class="chapter-label">Chapter III</p>
+        <h2 class="chapter-title">Kenangan yang <em>Abadi</em></h2>
+        <div class="gold-line"></div>
+      </div>
+
+      <div class="galeri-masonry">
+        <div class="g-item" data-label=>
+          <div class="g-item-inner">
+            <img src="WhatsApp Image 2026-06-13 at 05.54.25.jpeg" alt=/>
+          </div>
+        </div>
+        <div class="g-item" data-label=>
+          <div class="g-item-inner">
+            <img src="WhatsApp Image 2026-06-13 at 05.54.25 (1).jpeg" alt= />
+          </div>
+        </div>
+        <div class="g-item" data-label=>
+          <div class="g-item-inner">
+            <img src="WhatsApp Image 2026-06-13 at 05.54.25 (2).jpeg" alt=/>
+          </div>
+        </div>
+        <div class="g-item" data-label=>
+          <div class="g-item-inner">
+            <img src="WhatsApp Image 2026-06-13 at 05.54.26.jpeg" alt=/>
+          </div>
+        </div>
+        <div class="g-item" data-label=>
+          <div class="g-item-inner">
+            <img src="WhatsApp Image 2026-06-13 at 05.54.26 (1).jpeg" alt= />
+          </div>
+        </div>
+        <div class="g-item" data-label=>
+          <div class="g-item-inner">
+            <img src="WhatsApp Image 2026-06-13 at 05.58.02.jpeg" alt=/>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== PENUTUP ===== -->
+  <div id="closing">
+    <div class="closing-content">
+      <div class="hero-line" style="height: 60px; margin-bottom: 2rem;"></div>
+      <h2 class="closing-title">
+        Keluarga adalah<br>
+        <em>segalanya</em>
+      </h2>
+      <p class="closing-quote">
+        "Di mana pun kita berada, keluarga adalah rumah yang selalu kita rindukan
+        dan tempat kita selalu kembali."
+      </p>
+      <div class="gold-line"></div>
+      <div class="closing-sig">✦ Saputra & Saputry</div>
+    </div>
+  </div>
+
+  <!-- ===== SCRIPT ===== -->
+  <script>
+    const timelineObserver = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) entry.target.classList.add('visible');
+      });
+    }, { threshold: 0.2 });
+
+    document.querySelectorAll('.momen-entry').forEach(el => timelineObserver.observe(el));
+
+    const cardObserver = new IntersectionObserver(entries => {
+      entries.forEach((entry, i) => {
+        if (entry.isIntersecting) {
+          setTimeout(() => {
+            entry.target.style.opacity   = '1';
+            entry.target.style.transform = 'translateY(0)';
+          }, i * 100);
+        }
+      });
+    }, { threshold: 0.1 });
+
+    document.querySelectorAll('.anggota-card, .g-item').forEach(el => {
+      el.style.opacity    = '0';
+      el.style.transform  = 'translateY(30px)';
+      el.style.transition = 'opacity 0.7s ease, transform 0.7s ease';
+      cardObserver.observe(el);
+    });
+  </script>
+
+</body>
+</html>
